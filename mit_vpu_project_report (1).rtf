@@ -1,0 +1,62 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Arial;}{\f1 Courier New;}}
+\paperw11906\paperh16838\margl1440\margr1440\margt1440\margb1440
+\f0\fs28\b MIT Vishwaprayag University\b0\par
+\fs24 MNIST Knowledge Distillation Studio\par
+\fs20 Project Report\par
+\par
+\b Repository:\b0 https://github.com/VireshX/Knowledge-Destillation\par
+\par
+\b 1. Abstract\b0\par
+MNIST Knowledge Distillation Studio is an interactive application for exploring knowledge distillation in image classification. It uses a high-capacity Teacher Convolutional Neural Network (CNN) to guide smaller Student CNN models on the MNIST handwritten-digit dataset. The application provides a dashboard for training, comparing model complexity, inspecting predictions, and exploring soft targets.\par
+\par
+\b 2. Objectives\b0\par
+- Demonstrate knowledge distillation from a teacher model to smaller student models.\par
+- Compare a distilled student with a baseline student trained using standard cross-entropy.\par
+- Visualize training behaviour, model complexity, and prediction results.\par
+- Provide an interactive interface for experimenting with distillation settings.\par
+\par
+\b 3. Technology Stack\b0\par
+Backend: Python and FastAPI.\par
+Deep learning: PyTorch.\par
+Numerical processing: NumPy.\par
+Frontend: ReactJS and Vite.\par
+Dataset: MNIST.\par
+Testing: pytest and FastAPI TestClient.\par
+Deployment: Docker and Docker Compose.\par
+CI/CD: GitHub Actions.\par
+\par
+\b 4. System Overview\b0\par
+The application has a React frontend and a FastAPI backend. The frontend communicates with backend API endpoints for dashboard information, training, training status, MNIST samples, predictions, and report downloads. The backend manages model training, evaluation, model-complexity profiling, and prediction responses.\par
+\par
+\b 5. Knowledge Distillation Approach\b0\par
+The project compares three models: a deeper Teacher CNN, a smaller Student (Distilled) model trained using teacher soft targets and ground-truth labels, and a Student (Baseline) model trained using standard cross-entropy. Temperature controls the softness of the probability distributions, while the distillation weight balances the distillation and label-based losses. Student capacity variants are micro, compact, and standard.\par
+\par
+\b 6. Main Features\b0\par
+- Configurable temperature, distillation weight, student capacity, epochs, learning rate, and training subset.\par
+- Training and validation accuracy/loss visualizations.\par
+- Model parameter, FLOPs/MACs, memory, latency, and throughput comparisons.\par
+- Per-class accuracy, confusion matrices, teacher-student prediction comparisons, and soft-target exploration.\par
+- Browser digit drawing and MNIST sample prediction.\par
+\par
+\b 7. Docker Deployment\b0\par
+The backend and frontend have separate Docker build definitions and are orchestrated using Docker Compose. The backend serves FastAPI on port 8000. The frontend production build is served by Nginx on host port 3000. Nginx forwards /api/ requests to the backend Compose service.\par
+\par
+\b 8. Testing and CI/CD\b0\par
+The backend test suite is run with pytest, and the frontend production bundle is checked using the Vite build command. The GitHub Actions workflow runs backend tests, builds the frontend, builds Docker images, and publishes images to GitHub Container Registry for the configured main-branch/tag trigger after successful prerequisite jobs.\par
+\par
+\b 9. Conclusion\b0\par
+The project provides an interactive demonstration of knowledge distillation on MNIST. Comparing a teacher, a distilled student, and a baseline student helps examine the relationship between predictive behaviour and model efficiency. The dashboard, API, Docker setup, automated tests, and GitHub Actions workflow support experimentation and reproducible development.\par
+\par
+\b 10. References\b0\par
+Hinton, G., Vinyals, O., and Dean, J. Distilling the Knowledge in a Neural Network.\par
+MNIST handwritten digit database.\par
+FastAPI: https://fastapi.tiangolo.com/\par
+PyTorch: https://pytorch.org/docs/\par
+GitHub Actions: https://docs.github.com/actions\par
+\par
+\b Project illustration\b0\par
+{\pict\pngblip\picwgoal1\pichgoal1
+89504e470d0a1a0a0000000d4948445200000001000000010802000000907753de0000000c49444154789c63f8ffff3f0005fe02fe0def46b80000000049454e44ae426082
+}\par
+}
